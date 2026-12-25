@@ -34,3 +34,22 @@ Run `pico-cli <command> --help` first; arguments may differ. The CLI sends anony
 - Spatial mesh and SpatialML samples need a real headset.
 - Unverified: microphone and camera access.
 - There is no headset for this project. Never claim headset behaviour or performance.
+
+## Verified on this PC (25 December 2026)
+pico-cli 1.0.1, emulator 6.3.1, Spatial SDK 6.3.4. Emulator only.
+
+**Setup**
+- `pico-cli setup --agent-tool claude-code --region row --yes`, then `pico-cli emulator install --yes`. Without `--yes` the install stops; with it, the emulator licence is accepted.
+- Gradle uses `JAVA_HOME` from Android Studio (`jbr`).
+- `.claude/skills/` (added by `pico-cli project configure`) has SDK reference notes.
+
+**SDK**
+- `MeshResource.createPlane(width, height, cornerRadius)` makes an upright quad facing the user.
+- A tappable entity needs `CollisionComponent` and `InteractableComponent`; use `detectSpatialTapGesture` on the `SpatialView`.
+- A material releases a texture when you swap it for another. Call `toGlobal()` on textures you will reuse, and `close()` them later, or the app crashes.
+- The emulator renders some colours differently from the texture, mostly greens.
+
+**Automated taps**
+- Use `pico-cli emulator input tap --source controller --hand right`. An injected `eye_hand` tap lands where the previous tap aimed.
+- The log can arrive late: wait for it rather than sleeping a fixed time.
+- `pico-cli capture screenshot` showed the Stage content without `--spatial`.
